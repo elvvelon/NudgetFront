@@ -6,14 +6,14 @@ import { BrandMark } from '../components/BrandMark'
 const HIGHLIGHTS = [
   {
     icon: Sparkles,
-    title: 'Projects fading away?',
-    body: 'Connect Discord once — we’ll gently remind you before planned features collect dust.',
+    title: 'Stuck starting from scratch?',
+    body: 'Drop a rough idea — Nudget AI breaks it into clear tasks and checklists you can review and add.',
     accent: 'from-[#ddb207]/20 to-[#ff8502]/15 text-[#ff8502]',
   },
   {
     icon: BellRing,
-    title: 'No updates from a teammate?',
-    body: 'Open any task, tap Nudge, and ping the right person straight in your server.',
+    title: 'Projects fading away?',
+    body: 'Connect Discord once — get gentle nudges before planned features collect dust, or ping a teammate in one tap.',
     accent: 'from-[#ff8502]/20 to-[#ddb207]/15 text-[#ff8502]',
   },
   {

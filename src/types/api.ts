@@ -165,3 +165,34 @@ export interface NudgeResponse {
   detail: string
   last_nudged_at: string
 }
+
+export interface AIChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export interface AIChatResponse {
+  reply: string
+  model: string
+}
+
+export interface AIBreakdownTaskDraft {
+  title: string
+  description: string
+  priority: CardPriority
+  column_id: number | null
+  assignee_ids: number[]
+  subtasks: string[]
+  due_date?: string | null
+}
+
+export interface AIBreakdownResponse {
+  summary: string
+  tasks: AIBreakdownTaskDraft[]
+  model: string
+}
+
+export interface AIBreakdownApplyResponse {
+  created_count: number
+  cards: CardDetail[]
+}

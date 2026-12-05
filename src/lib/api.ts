@@ -1,4 +1,9 @@
 import type {
+  AIBreakdownApplyResponse,
+  AIBreakdownResponse,
+  AIBreakdownTaskDraft,
+  AIChatMessage,
+  AIChatResponse,
   AuthTokens,
   Board,
   BoardDetail,
@@ -206,6 +211,21 @@ export const boardsApi = {
 
   addColumn: (boardId: number, payload: CreateColumnPayload) =>
     request<Column>(`/boards/${boardId}/columns/`, { method: 'POST', body: payload }),
+
+  aiChat: (boardId: number, payload: { message: string; history?: AIChatMessage[] }) =>
+    request<AIChatResponse>(`/boards/${boardId}/ai-chat/`, { method: 'POST', body: payload }),
+
+  aiBreakdown: (boardId: number, payload: { goal: string; column_id?: number | null }) =>
+    request<AIBreakdownResponse>(`/boards/${boardId}/ai-breakdown/`, {
+      method: 'POST',
+      body: payload,
+    }),
+
+  aiBreakdownApply: (boardId: number, tasks: AIBreakdownTaskDraft[]) =>
+    request<AIBreakdownApplyResponse>(`/boards/${boardId}/ai-breakdown/apply/`, {
+      method: 'POST',
+      body: { tasks },
+    }),
 }
 
 export const columnsApi = {

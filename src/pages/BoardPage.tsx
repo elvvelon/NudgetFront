@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Loader2, Plus, Settings, Users } from 'lucide-react'
+import { ArrowLeft, Loader2, Plus, Settings, Sparkles, Users } from 'lucide-react'
 import type { BoardDetail, CardOnBoard } from '../types/api'
 import { boardsApi, cardsApi, columnsApi, ApiError } from '../lib/api'
 import { ROLE_META } from '../lib/format'
@@ -11,6 +11,7 @@ import { ColumnFullscreenModal } from '../components/board/ColumnFullscreenModal
 import { CardDetailModal } from '../components/board/CardDetailModal'
 import { BoardSettingsModal } from '../components/board/BoardSettingsModal'
 import { BoardMembersModal } from '../components/board/BoardMembersModal'
+import { BoardAIModal } from '../components/board/BoardAIModal'
 
 export function BoardPage() {
   const { boardId } = useParams<{ boardId: string }>()
@@ -27,6 +28,7 @@ export function BoardPage() {
 
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [membersOpen, setMembersOpen] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
 
   const [addingColumn, setAddingColumn] = useState(false)
   const [newColumnTitle, setNewColumnTitle] = useState('')
@@ -269,6 +271,17 @@ export function BoardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {canEditCards && (
+            <button
+              type="button"
+              onClick={() => setAiOpen(true)}
+              className="brand-gradient inline-flex items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-semibold text-white shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Nudget AI</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setMembersOpen(true)}
@@ -401,6 +414,15 @@ export function BoardPage() {
         onClose={() => setMembersOpen(false)}
         onBoardChanged={() => fetchBoard(true)}
       />
+
+      {canEditCards && (
+        <BoardAIModal
+          open={aiOpen}
+          board={board}
+          onClose={() => setAiOpen(false)}
+          onBoardChanged={() => fetchBoard(true)}
+        />
+      )}
     </main>
   )
 }

@@ -2,7 +2,7 @@
 
 Minimalist Vite + React + TypeScript frontend for **Nudget** — a calm Kanban workspace with Discord reminders.
 
-Built with React 19, TypeScript, Vite, Tailwind CSS v4, and React Router, featuring light and dark themes, drag-and-drop Kanban columns and cards, full-screen column settings, task checklists, and targeted Discord nudges.
+Built with React 19, TypeScript, Vite, Tailwind CSS v4, and React Router, featuring light and dark themes, drag-and-drop Kanban columns and cards, full-screen column settings, task checklists, targeted Discord nudges, and Nudget AI (goal-to-tasks breakdown & board chat).
 
 ## Prerequisites
 
